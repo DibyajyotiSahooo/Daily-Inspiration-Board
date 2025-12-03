@@ -1,0 +1,60 @@
+/* Load Tailwind v4 */
+@import "tailwindcss";
+
+/* ============ CUSTOM VARIABLES ============ */
+:root {
+  --card: rgba(255, 255, 255, 0.92);
+  --card-dark: rgba(6, 6, 10, 0.6);
+}
+
+/* ============ GLOBAL BODY STYLES ============ */
+body {
+  background-image: url('/bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+
+/* Dark overlay for readability */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(1px);
+  z-index: -1;
+}
+
+/* ============ CARD DESIGN ============ */
+.card {
+  background: rgba(255, 255, 255, 0.25); /* more transparent */
+  backdrop-filter: blur(15px) saturate(180%);
+  -webkit-backdrop-filter: blur(15px) saturate(180%);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.dark .card {
+  background: rgba(20, 20, 20, 0.40);
+  backdrop-filter: blur(15px) saturate(180%);
+  -webkit-backdrop-filter: blur(15px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #eaeaea;
+}
+
+/* ============ BUTTON UTILITY ============ */
+/* Tailwind v4 does NOT allow @apply inside CSS, so we create a custom utility */
+
+.btn {
+  padding-left: .75rem;  /* px-3 */
+  padding-right: .75rem;
+  padding-top: .5rem;    /* py-2 */
+  padding-bottom: .5rem;
+  border-radius: .5rem;  /* rounded-lg */
+  font-weight: 500;      /* font-medium */
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.1);
+}
